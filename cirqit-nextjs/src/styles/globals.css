@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #fff;
+  --bg2: #f0f4ff;
+  --bg3: #e8eeff;
+  --navy: #0a1628;
+  --blue: #1a47b8;
+  --blue2: #2563eb;
+  --blue3: #3b82f6;
+  --teal: #0891b2;
+  --teal2: #06b6d4;
+  --gold: #d97706;
+  --gold2: #f59e0b;
+  --text: #0f172a;
+  --text2: #334155;
+  --text3: #64748b;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --card: #fff;
+  --code: #0f1923;
+  --sh: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --sh2: 0 4px 24px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blue3);
+  border-radius: 3px;
+}
+
+/* ── Ticker ── */
+.ticker-track {
+  display: inline-block;
+  animation: ticker 65s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ── Code blocks in docs / blog ── */
+.docs-code,
+.blog-code {
+  background: var(--code);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin: 16px 0;
+  font-family: var(--font-dm-mono), "DM Mono", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a8d8a8;
+  border-left: 3px solid var(--blue2);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.docs-note {
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--blue);
+}
+
+.docs-warn {
+  background: rgba(217, 119, 6, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+/* ── Docs main content typography ── */
+.docs-body h1 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+
+.docs-body h2 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 44px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.docs-body h3 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 28px 0 10px;
+}
+
+.docs-body p {
+  font-size: 15.5px;
+  color: var(--text2);
+  line-height: 1.85;
+  margin-bottom: 14px;
+  font-weight: 300;
+}
+
+.docs-body code {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 13px;
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--blue2);
+}
+
+.docs-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.docs-body th {
+  background: var(--bg2);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  border: 1px solid var(--border2);
+}
+
+.docs-body td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+
+/* ── Blog body typography ── */
+.blog-body h2 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 44px 0 14px;
+  letter-spacing: -0.5px;
+}
+
+.blog-body h3 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 28px 0 10px;
+}
+
+.blog-body p {
+  margin-bottom: 18px;
+}
+
+.blog-body code {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 13px;
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--blue2);
+}
+
+.blog-body pre {
+  background: var(--code);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin: 20px 0;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a8d8a8;
+  border-left: 3px solid var(--blue2);
+  overflow-x: auto;
+}
+
+.blog-body blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 14px 22px;
+  margin: 20px 0;
+  background: rgba(217, 119, 6, 0.05);
+  border-radius: 0 10px 10px 0;
+  color: var(--text2);
+  font-style: italic;
+}
+
+.blog-body ul,
+.blog-body ol {
+  padding-left: 26px;
+  margin: 14px 0;
+}
+
+.blog-body li {
+  margin-bottom: 6px;
+}
+
+.blog-body strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.blog-body img {
+  width: 100%;
+  border-radius: 10px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+/* ── Quill editor overrides ── */
+.ql-toolbar.ql-snow {
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ql-container.ql-snow {
+  border: none;
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: 16px;
+}
+
+.ql-editor {
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text);
+  padding: 32px 40px;
+  min-height: 600px;
+}
+
+.ql-editor p { margin-bottom: 12px; }
+
+.ql-editor h1 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+  margin: 24px 0 14px;
+}
+
+.ql-editor h2 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 28px 0 12px;
+}
+
+.ql-editor h3 {
+  font-family: var(--font-syne), "Syne", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 20px 0 10px;
+}
+
+/* ── Animation utilities ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease both; }
+.animate-fade-up-1 { animation: fadeUp 0.5s 0.08s ease both; }
+.animate-fade-up-2 { animation: fadeUp 0.5s 0.15s ease both; }
+.animate-fade-up-3 { animation: fadeUp 0.5s 0.22s ease both; }
+.animate-fade-up-4 { animation: fadeUp 0.6s 0.30s ease both; }
+.animate-blink { animation: blink 1.4s infinite; }
